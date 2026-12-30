@@ -127,39 +127,51 @@
 
         <!-- VIEW 1: Personal Profile / Intro (First Category) -->
         <section id="profileView" class="animate-fade-up">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-line">
-            <div>
-              <p class="text-[11px] tracking-[0.25em] uppercase text-muted mb-2">Profile · 01</p>
-              <h1 class="font-serif text-2xl sm:text-3xl font-light text-ink">个人主页</h1>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-4 pb-6 border-b border-line">
+            <div class="flex items-center gap-2.5 self-start sm:self-auto">
+              <button
+                id="addPersonBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-dashed border-line hover:border-ink bg-white/70 text-xs text-ink tracking-wider transition-all"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span>添加人物</span>
+              </button>
+              <button
+                id="editProfileBtn"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white hover:border-ink text-xs text-ink tracking-wider transition-all"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                </svg>
+                <span>编辑资料</span>
+              </button>
             </div>
-            <button
-              id="editProfileBtn"
-              class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white hover:border-ink text-xs text-ink tracking-wider transition-all"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-              </svg>
-              <span>编辑资料</span>
-            </button>
           </div>
 
-          <div class="py-12 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <!-- Avatar Card -->
-            <div class="md:col-span-5 flex flex-col items-start">
-              <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-neutral-100 border border-line shadow-sm">
+          <!-- Multiple Profiles Switcher Tabs -->
+          <div id="profilesSwitcher" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-5 border-b border-line/60">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="py-10 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <!-- Profile Avatar Column -->
+            <div class="md:col-span-5">
+              <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-neutral-100 border border-line shadow-sm">
                 <img
                   id="profileAvatar"
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
-                  onerror="this.src='https://placehold.co/800x1000/EAE7E1/787570?text=Portrait'"
+                  onerror="this.src='https://placehold.co/800x1000/EAE7E1/787570?text=Profile'"
                   alt="个人头像"
                   class="w-full h-full object-cover"
                 />
               </div>
-              <p class="mt-3 text-[11px] tracking-widest uppercase text-muted">Click "编辑资料" to upload your own portrait</p>
             </div>
 
-            <!-- Bio Info -->
-            <div class="md:col-span-7 space-y-6 pt-1">
+            <!-- Profile Details Column -->
+            <div class="md:col-span-7 space-y-6">
               <div>
                 <h2 id="profileName" class="font-serif text-3xl sm:text-4xl font-light text-ink tracking-tight">LUMIÈRE</h2>
                 <p id="profileTagline" class="mt-2.5 text-sm sm:text-base text-muted tracking-wide font-light">
@@ -191,6 +203,22 @@
                   <span class="block text-[10px] tracking-[0.2em] uppercase text-muted mb-1">Contact</span>
                   <span id="profileEmail" class="text-sm text-ink font-light">hello@lumiere.me</span>
                 </div>
+                <!-- Custom Extra Profile Fields Container -->
+                <div id="extraProfileFields" class="sm:col-span-2 contents"></div>
+              </div>
+
+              <!-- Add Extra Field Button -->
+              <div class="pt-2">
+                <button
+                  id="quickAddFieldBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-dashed border-line hover:border-ink text-xs text-muted hover:text-ink tracking-wider transition-all"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                  <span>添加更多资料栏</span>
+                </button>
               </div>
             </div>
           </div>
@@ -200,8 +228,7 @@
         <section id="galleryView" class="hidden">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-line mb-8 animate-fade-up">
             <div>
-              <p id="gallerySubtitle" class="text-[11px] tracking-[0.25em] uppercase text-muted mb-1.5">Archive</p>
-              <h1 id="galleryTitle" class="font-serif text-2xl sm:text-3xl font-light text-ink">全部影像</h1>
+              <h1 id="galleryTitle" title="点击修改标题" class="font-serif text-2xl sm:text-3xl font-light text-ink cursor-pointer hover:opacity-75 transition-opacity">全部影像</h1>
             </div>
             <div class="text-xs text-muted tracking-wider">
               共 <span id="entryCount" class="text-ink font-medium">0</span> 篇记录
@@ -313,9 +340,27 @@
           <textarea id="editBioInput" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink resize-none"></textarea>
         </div>
 
-        <div class="pt-3 flex items-center justify-end gap-3">
-          <button type="button" id="cancelProfileBtn" class="px-5 py-2 rounded-full text-xs text-muted hover:text-ink transition-colors">取消</button>
-          <button type="submit" class="px-6 py-2 rounded-full bg-ink text-paper text-xs tracking-wider hover:bg-neutral-800 transition-all">保存修改</button>
+        <!-- Extra Custom Profile Fields in Modal -->
+        <div class="pt-2 border-t border-line space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs tracking-wider text-muted">更多自定义资料</span>
+            <button
+              type="button"
+              id="addModalFieldBtn"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line bg-white hover:border-ink text-[11px] text-ink transition-colors"
+            >
+              <span>+ 添加一项</span>
+            </button>
+          </div>
+          <div id="modalExtraFields" class="space-y-2.5"></div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-between gap-3">
+          <button type="button" id="deletePersonBtn" class="hidden px-4 py-2 rounded-full text-xs text-red-500/80 hover:text-red-600 hover:bg-red-50 transition-colors">删除此人物</button>
+          <div class="flex items-center gap-3 ml-auto">
+            <button type="button" id="cancelProfileBtn" class="px-5 py-2 rounded-full text-xs text-muted hover:text-ink transition-colors">取消</button>
+            <button type="submit" class="px-6 py-2 rounded-full bg-ink text-paper text-xs tracking-wider hover:bg-neutral-800 transition-all">保存修改</button>
+          </div>
         </div>
       </form>
     </div>
@@ -395,18 +440,161 @@
       { id: '光影摄影', label: '光影摄影', index: '03' },
       { id: '日常随笔', label: '日常随笔', index: '04' },
       { id: '旅行足迹', label: '旅行足迹', index: '05' },
-      { id: '咖啡与书', label: '咖啡与书', index: '06' },
+      { id: '咖啡与书', label: '咖啡与书', index: '06' }
     ];
 
-    let profile = {
-      name: 'LUMIÈRE',
-      tagline: '记录日常里的微光，与时间慢下来的瞬间。',
-      bio: '你好，欢迎来到我的个人空间。\n\n在这个信息过载的时代，我希望保留一个没有算法推荐、没有喧嚣评论的安静角落。所有的图片与文字，只为诚实地记录当下的感受。\n\n喜欢用镜头观察城市角落的光影变化，也享受在周末的早晨泡一杯手冲咖啡，安静地读完几页书。',
-      location: 'Shanghai / Tokyo',
-      gear: 'Ricoh GR IIIx · iPhone',
-      email: 'hello@lumiere.me',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'
-    };
+    let editingCategoryId = null;
+    const STORAGE_KEY_PROFILES = 'lumiere_profiles_v1';
+    const STORAGE_KEY_CATEGORIES = 'lumiere_categories_v1';
+    const STORAGE_KEY_ENTRIES = 'lumiere_entries_v1';
+
+    function loadSavedCategories() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CATEGORIES);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved)) {
+          saved.forEach(s => {
+            const target = SIDEBAR_ITEMS.find(item => item.id === s.id);
+            if (target && typeof s.label === 'string' && s.label.trim()) {
+              target.label = s.label.trim();
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('读取分类名称失败:', err);
+      }
+    }
+
+    function saveCategories() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY_CATEGORIES,
+          JSON.stringify(SIDEBAR_ITEMS.map(({ id, label }) => ({ id, label })))
+        );
+      } catch (err) {
+        console.warn('保存分类名称失败:', err);
+      }
+    }
+
+    let profiles = [
+      {
+        id: 1,
+        name: 'LUMIÈRE',
+        tagline: '记录日常里的微光，与时间慢下来的瞬间。',
+        bio: '你好，欢迎来到我的个人空间。\n\n在这个信息过载的时代，我希望保留一个没有算法推荐、没有喧嚣评论的安静角落。所有的图片与文字，只为诚实地记录当下的感受。\n\n喜欢用镜头观察城市角落的光影变化，也享受在周末的早晨泡一杯手冲咖啡，安静地读完几页书。',
+        location: 'Shanghai / Tokyo',
+        gear: 'Ricoh GR IIIx · iPhone',
+        email: 'hello@lumiere.me',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+        extras: []
+      }
+    ];
+    let activeProfileId = 1;
+
+    function getActiveProfile() {
+      return profiles.find(p => p.id === activeProfileId) || profiles[0];
+    }
+
+    function loadSavedProfiles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROFILES);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+          profiles = parsed.profiles;
+          activeProfileId = parsed.activeProfileId || profiles[0].id;
+        }
+      } catch (err) {
+        console.warn('读取人物资料失败:', err);
+      }
+    }
+
+    function saveProfiles() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY_PROFILES,
+          JSON.stringify({ profiles, activeProfileId })
+        );
+      } catch (err) {
+        console.warn('保存人物资料失败:', err);
+      }
+    }
+
+    function renderProfilesSwitcher() {
+      const switcher = document.getElementById('profilesSwitcher');
+      if (!switcher) return;
+      switcher.innerHTML = profiles.map(p => {
+        const isActive = p.id === activeProfileId;
+        return `
+          <button
+            type="button"
+            data-profile-id="${p.id}"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition-all shrink-0 border ${
+              isActive
+                ? 'bg-ink text-paper border-ink shadow-sm'
+                : 'bg-white/80 text-muted border-line hover:text-ink hover:border-ink'
+            }"
+          >
+            <img
+              src="${p.avatar}"
+              onerror="this.src='https://placehold.co/80x80/EAE7E1/787570?text=Me'"
+              alt="${p.name.replace(/"/g, '&quot;')}"
+              class="w-4 h-4 rounded-full object-cover"
+            />
+            <span>${p.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      switcher.querySelectorAll('[data-profile-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProfileId = Number(btn.dataset.profileId);
+          saveProfiles();
+          renderProfile();
+        });
+      });
+    }
+
+    function renderProfile() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+
+      const sidebarAvatar = document.getElementById('sidebarAvatar');
+      const sidebarName = document.getElementById('sidebarName');
+      const profileAvatar = document.getElementById('profileAvatar');
+      const profileName = document.getElementById('profileName');
+      const profileTagline = document.getElementById('profileTagline');
+      const profileBio = document.getElementById('profileBio');
+      const profileLocation = document.getElementById('profileLocation');
+      const profileGear = document.getElementById('profileGear');
+      const profileEmail = document.getElementById('profileEmail');
+      const extraContainer = document.getElementById('extraProfileFields');
+
+      if (sidebarAvatar) sidebarAvatar.src = profile.avatar;
+      if (sidebarName) sidebarName.textContent = profile.name;
+      if (profileAvatar) profileAvatar.src = profile.avatar;
+      if (profileName) profileName.textContent = profile.name;
+      if (profileTagline) profileTagline.textContent = profile.tagline || '';
+      if (profileBio) profileBio.textContent = profile.bio || '';
+      if (profileLocation) profileLocation.textContent = profile.location || '—';
+      if (profileGear) profileGear.textContent = profile.gear || '—';
+      if (profileEmail) profileEmail.textContent = profile.email || '—';
+
+      if (extraContainer) {
+        const extras = Array.isArray(profile.extras) ? profile.extras : [];
+        extraContainer.innerHTML = extras
+          .filter(item => (item.label || '').trim() || (item.value || '').trim())
+          .map(item => `
+            <div class="pt-3 border-t border-line/60">
+              <span class="block text-[10px] tracking-[0.2em] uppercase text-muted mb-1">${item.label || 'Custom'}</span>
+              <span class="text-sm text-ink font-light">${item.value || '—'}</span>
+            </div>
+          `).join('');
+      }
+
+      renderProfilesSwitcher();
+    }
 
     let entries = [
       {
@@ -457,7 +645,6 @@
     const profileView = document.getElementById('profileView');
     const galleryView = document.getElementById('galleryView');
     const galleryTitle = document.getElementById('galleryTitle');
-    const gallerySubtitle = document.getElementById('gallerySubtitle');
     const entriesGrid = document.getElementById('entriesGrid');
     const entryCount = document.getElementById('entryCount');
     const emptyState = document.getElementById('emptyState');
@@ -478,50 +665,109 @@
       return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // --- Render Profile ---
-    function renderProfile() {
-      document.getElementById('sidebarName').textContent = profile.name;
-      document.getElementById('sidebarAvatar').src = profile.avatar;
-      document.getElementById('profileAvatar').src = profile.avatar;
-      document.getElementById('profileName').textContent = profile.name;
-      document.getElementById('profileTagline').textContent = profile.tagline;
-      document.getElementById('profileBio').textContent = profile.bio;
-      document.getElementById('profileLocation').textContent = profile.location || '—';
-      document.getElementById('profileGear').textContent = profile.gear || '—';
-      document.getElementById('profileEmail').textContent = profile.email || '—';
+    function syncCategorySelect() {
+      const select = document.getElementById('categoryInput');
+      if (!select) return;
+      const previousValue = select.value;
+      const editableCategories = SIDEBAR_ITEMS.filter(i => i.id !== '个人主页' && i.id !== '全部');
+      select.innerHTML = editableCategories.map(cat =>
+        `<option value="${cat.id}">${cat.label}</option>`
+      ).join('');
+      if (editableCategories.some(c => c.id === previousValue)) {
+        select.value = previousValue;
+      }
+    }
+
+    function commitCategoryRename(catId, rawValue) {
+      const item = SIDEBAR_ITEMS.find(i => i.id === catId);
+      editingCategoryId = null;
+      if (!item) {
+        renderSidebar();
+        return;
+      }
+      const nextLabel = (rawValue || '').trim();
+      if (nextLabel && nextLabel !== item.label) {
+        item.label = nextLabel;
+        saveCategories();
+        syncCategorySelect();
+        renderSidebar();
+        switchView();
+        showToast(`已重命名为「${nextLabel}」`);
+      } else {
+        renderSidebar();
+      }
     }
 
     // --- Render Sidebar Categories ---
     function renderSidebar() {
       sidebarCategories.innerHTML = SIDEBAR_ITEMS.map(item => {
         const isActive = item.id === activeCategory;
+        const isEditing = editingCategoryId === item.id;
         const count = item.id === '个人主页'
           ? ''
           : item.id === '全部'
             ? entries.length
             : entries.filter(e => e.category === item.id).length;
 
+        if (isEditing) {
+          return `
+            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-ink shadow-sm">
+              <input
+                type="text"
+                data-rename-input="${item.id}"
+                value="${item.label.replace(/"/g, '&quot;')}"
+                class="w-full min-w-0 text-xs lg:text-sm text-ink bg-transparent focus:outline-none"
+              />
+            </div>
+          `;
+        }
+
         return `
-          <button
+          <div
             data-cat="${item.id}"
-            class="group flex items-center justify-between px-4 py-2.5 lg:py-3 rounded-xl text-left whitespace-nowrap transition-all shrink-0 ${
+            class="group flex items-center justify-between px-4 py-2.5 lg:py-3 rounded-xl text-left whitespace-nowrap transition-all shrink-0 cursor-pointer ${
               isActive
                 ? 'bg-ink text-paper shadow-sm'
                 : 'text-muted hover:text-ink hover:bg-neutral-200/50'
             }"
           >
-            <div class="flex items-center gap-3">
-              <span class="text-[10px] tracking-widest opacity-60 hidden lg:inline">${item.index}</span>
-              <span class="text-xs lg:text-sm tracking-wider ${isActive ? 'font-medium' : 'font-normal'}">${item.label}</span>
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <span class="text-[10px] tracking-widest opacity-60 hidden lg:inline shrink-0">${item.index}</span>
+              <span data-cat-label="${item.id}" class="text-xs lg:text-sm tracking-wider truncate ${isActive ? 'font-medium' : 'font-normal'}">${item.label}</span>
             </div>
-            ${count !== '' ? `<span class="text-[10px] opacity-60 ml-2">${count}</span>` : ''}
-          </button>
+            ${count !== '' ? `<span class="text-[10px] opacity-60 ml-2 shrink-0">${count}</span>` : ''}
+          </div>
         `;
       }).join('');
 
-      sidebarCategories.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.dataset.cat;
+      // Focus active rename input if present
+      const renameInput = sidebarCategories.querySelector('[data-rename-input]');
+      if (renameInput) {
+        renameInput.focus();
+        renameInput.select();
+        let committed = false;
+        const finish = (shouldSave) => {
+          if (committed) return;
+          committed = true;
+          const catId = renameInput.dataset.renameInput;
+          const currentItem = SIDEBAR_ITEMS.find(i => i.id === catId);
+          commitCategoryRename(catId, shouldSave ? renameInput.value : (currentItem ? currentItem.label : ''));
+        };
+        renameInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            finish(true);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            finish(false);
+          }
+        });
+        renameInput.addEventListener('blur', () => finish(true));
+      }
+
+      sidebarCategories.querySelectorAll('[data-cat]').forEach(row => {
+        row.addEventListener('click', () => {
+          activeCategory = row.dataset.cat;
           renderSidebar();
           switchView();
         });
@@ -536,12 +782,54 @@
         profileView.classList.add('hidden');
         galleryView.classList.remove('hidden');
         const currentItem = SIDEBAR_ITEMS.find(i => i.id === activeCategory);
-        gallerySubtitle.textContent = `Category · ${currentItem ? currentItem.index : ''}`;
         galleryTitle.textContent = currentItem ? currentItem.label : activeCategory;
         renderEntries();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // Inline rename from the active page's top heading
+    galleryTitle.addEventListener('click', () => {
+      if (activeCategory === '个人主页') return;
+      if (galleryTitle.querySelector('input')) return;
+      const currentItem = SIDEBAR_ITEMS.find(i => i.id === activeCategory);
+      if (!currentItem) return;
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = currentItem.label;
+      input.className = 'w-full max-w-xs font-serif text-2xl sm:text-3xl font-light text-ink bg-white/80 px-2.5 py-0.5 rounded-lg border border-ink focus:outline-none';
+      galleryTitle.innerHTML = '';
+      galleryTitle.appendChild(input);
+      input.focus();
+      input.select();
+
+      let done = false;
+      const finish = (save) => {
+        if (done) return;
+        done = true;
+        const next = input.value.trim();
+        if (save && next && next !== currentItem.label) {
+          currentItem.label = next;
+          saveCategories();
+          syncCategorySelect();
+          renderSidebar();
+          showToast(`已修改为「${next}」`);
+        }
+        galleryTitle.textContent = currentItem.label;
+      };
+
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          finish(true);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          finish(false);
+        }
+      });
+      input.addEventListener('blur', () => finish(true));
+    });
 
     // --- Render Gallery Grid ---
     function renderEntries() {
@@ -635,8 +923,70 @@
     });
 
     // --- Edit Profile ---
-    document.getElementById('editProfileBtn').addEventListener('click', () => {
+    let tempExtras = [];
+
+    function renderModalExtraFields() {
+      const container = document.getElementById('modalExtraFields');
+      if (!container) return;
+      if (tempExtras.length === 0) {
+        container.innerHTML = '<p class="text-[11px] text-muted/70">暂无额外资料，点击上方「+ 添加一项」即可新增。</p>';
+        return;
+      }
+      container.innerHTML = tempExtras.map((item, idx) => `
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            data-idx="${idx}"
+            data-field="label"
+            value="${item.label.replace(/"/g, '&quot;')}"
+            placeholder="标题（如：MBTI）"
+            class="w-1/3 px-3 py-2 rounded-xl bg-white border border-line text-xs text-ink focus:outline-none focus:border-ink"
+          />
+          <input
+            type="text"
+            data-idx="${idx}"
+            data-field="value"
+            value="${item.value.replace(/"/g, '&quot;')}"
+            placeholder="内容（如：INFP）"
+            class="flex-1 px-3 py-2 rounded-xl bg-white border border-line text-xs text-ink focus:outline-none focus:border-ink"
+          />
+          <button
+            type="button"
+            data-remove="${idx}"
+            aria-label="删除"
+            class="w-8 h-8 shrink-0 rounded-full hover:bg-neutral-200/60 flex items-center justify-center text-muted hover:text-red-500 transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const i = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          tempExtras[i][f] = e.target.value;
+        });
+      });
+
+      container.querySelectorAll('button[data-remove]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const i = Number(e.currentTarget.dataset.remove);
+          tempExtras.splice(i, 1);
+          renderModalExtraFields();
+        });
+      });
+    }
+
+    function openProfileEditor(autoAdd = false) {
+      const profile = getActiveProfile();
       tempAvatarDataUrl = profile.avatar;
+      tempExtras = (profile.extras || []).map(x => ({ ...x }));
+      if (autoAdd) {
+        tempExtras.push({ label: '', value: '' });
+      }
       document.getElementById('editAvatarPreview').src = profile.avatar;
       document.getElementById('editNameInput').value = profile.name;
       document.getElementById('editLocationInput').value = profile.location;
@@ -644,7 +994,58 @@
       document.getElementById('editGearInput').value = profile.gear;
       document.getElementById('editEmailInput').value = profile.email;
       document.getElementById('editBioInput').value = profile.bio;
+
+      const deleteBtn = document.getElementById('deletePersonBtn');
+      if (deleteBtn) {
+        if (profiles.length > 1) {
+          deleteBtn.classList.remove('hidden');
+        } else {
+          deleteBtn.classList.add('hidden');
+        }
+      }
+
+      renderModalExtraFields();
       openModal(profileModal);
+    }
+
+    document.getElementById('editProfileBtn').addEventListener('click', () => openProfileEditor(false));
+    document.getElementById('quickAddFieldBtn').addEventListener('click', () => openProfileEditor(true));
+
+    // Add a new person (2nd, 3rd, 4th...)
+    document.getElementById('addPersonBtn').addEventListener('click', () => {
+      const nextNum = profiles.length + 1;
+      const newPerson = {
+        id: Date.now(),
+        name: `人物 ${nextNum}`,
+        tagline: '点击编辑资料，写下 TA 的一句话签名。',
+        bio: '这里可以填写关于这位人物的详细介绍与日常故事。',
+        location: '',
+        gear: '',
+        email: '',
+        avatar: `https://placehold.co/800x1000/EAE7E1/787570?text=Person+${nextNum}`,
+        extras: []
+      };
+      profiles.push(newPerson);
+      activeProfileId = newPerson.id;
+      saveProfiles();
+      renderProfile();
+      openProfileEditor(false);
+    });
+
+    // Delete current person (only when more than 1 profile exists)
+    document.getElementById('deletePersonBtn').addEventListener('click', () => {
+      if (profiles.length <= 1) return;
+      profiles = profiles.filter(p => p.id !== activeProfileId);
+      activeProfileId = profiles[0].id;
+      saveProfiles();
+      renderProfile();
+      closeModal(profileModal);
+      showToast('已删除该人物资料');
+    });
+
+    document.getElementById('addModalFieldBtn').addEventListener('click', () => {
+      tempExtras.push({ label: '', value: '' });
+      renderModalExtraFields();
     });
 
     document.getElementById('avatarInput').addEventListener('change', e => {
@@ -664,15 +1065,21 @@
 
     document.getElementById('profileForm').addEventListener('submit', e => {
       e.preventDefault();
-      profile = {
-        name: document.getElementById('editNameInput').value.trim() || 'LUMIÈRE',
+      const idx = profiles.findIndex(p => p.id === activeProfileId);
+      if (idx === -1) return;
+      const current = profiles[idx];
+      profiles[idx] = {
+        ...current,
+        name: document.getElementById('editNameInput').value.trim() || `人物 ${idx + 1}`,
         location: document.getElementById('editLocationInput').value.trim(),
         tagline: document.getElementById('editTaglineInput').value.trim(),
         gear: document.getElementById('editGearInput').value.trim(),
         email: document.getElementById('editEmailInput').value.trim(),
         bio: document.getElementById('editBioInput').value.trim(),
-        avatar: tempAvatarDataUrl || profile.avatar
+        avatar: tempAvatarDataUrl || current.avatar,
+        extras: tempExtras.filter(item => item.label.trim() || item.value.trim())
       };
+      saveProfiles();
       renderProfile();
       closeModal(profileModal);
       showToast('个人资料已更新');
@@ -746,6 +1153,9 @@
     });
 
     // --- Init ---
+    loadSavedProfiles();
+    loadSavedCategories();
+    syncCategorySelect();
     renderProfile();
     renderSidebar();
     switchView();
