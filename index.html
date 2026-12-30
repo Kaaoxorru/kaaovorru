@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="KAORU" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231C1C1B'/%3E%3Crect x='14' y='14' width='152' height='152' rx='28' fill='none' stroke='%23FAF9F6' stroke-opacity='0.28' stroke-width='2'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-size='56' font-weight='300' fill='%23FAF9F6'%3EK%3C/text%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-title" content="The Unwritting" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23F7F6F3'/%3E%3Ctext x='90' y='62' text-anchor='middle' font-family='Inter, -apple-system, sans-serif' font-size='8.5' font-weight='500' letter-spacing='2.4' fill='%23787570'%3EPERSONAL ARCHIVE%3C/text%3E%3Ctext x='90' y='96' text-anchor='middle' font-family='Georgia, &quot;Noto Serif SC&quot;, serif' font-size='27' font-weight='400' letter-spacing='2.2' fill='%231C1C1B'%3EKAORU%3C/text%3E%3Cline x1='50' y1='112' x2='130' y2='112' stroke='%231C1C1B' stroke-width='1.5'/%3E%3Ctext x='90' y='136' text-anchor='middle' font-family='Inter, -apple-system, sans-serif' font-size='10.5' font-weight='300' letter-spacing='2.2' fill='%23787570'%3EThe Unwritting%3C/text%3E%3C/svg%3E" />
   <title>KAORU · The Unwritting</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1559,8 +1559,8 @@
       const link = document.getElementById('appleTouchIcon');
       const appTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
       const brandName = (sidebarProfile?.name || 'KAORU').trim() || 'KAORU';
-      const initial = Array.from(brandName)[0]?.toUpperCase() || 'K';
-      if (appTitleMeta) appTitleMeta.content = brandName;
+      const defaultTitle = 'The Unwritting';
+      if (appTitleMeta) appTitleMeta.content = defaultTitle;
       if (!link) return;
 
       const avatarSrc = sidebarProfile?.avatar || '';
@@ -1569,7 +1569,8 @@
         return;
       }
 
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='38' fill='%231C1C1B'/><rect x='14' y='14' width='152' height='152' rx='28' fill='none' stroke='%23FAF9F6' stroke-opacity='0.28' stroke-width='2'/><text x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-size='56' font-weight='300' fill='%23FAF9F6'>${initial}</text></svg>`;
+      const safeBrand = brandName.replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' fill='%23F7F6F3'/><text x='90' y='62' text-anchor='middle' font-family='Inter, -apple-system, sans-serif' font-size='8.5' font-weight='500' letter-spacing='2.4' fill='%23787570'>PERSONAL ARCHIVE</text><text x='90' y='96' text-anchor='middle' font-family='Georgia, &quot;Noto Serif SC&quot;, serif' font-size='27' font-weight='400' letter-spacing='2.2' fill='%231C1C1B'>${safeBrand}</text><line x1='50' y1='112' x2='130' y2='112' stroke='%231C1C1B' stroke-width='1.5'/><text x='90' y='136' text-anchor='middle' font-family='Inter, -apple-system, sans-serif' font-size='10.5' font-weight='300' letter-spacing='2.2' fill='%23787570'>${defaultTitle}</text></svg>`;
       link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
     }
 
