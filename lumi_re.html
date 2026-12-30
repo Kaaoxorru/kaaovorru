@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE · 日常与影像记录</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Serif SC for editorial elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1C1C1B',
+            muted: '#787570',
+            line: '#EAE7E1',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1C1C1B;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Smooth subtle hover zoom for gallery images */
+    .img-zoom {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.035);
+    }
+    /* Fade in animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D2C9;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-ink selection:text-paper min-h-screen">
+
+  <div class="flex flex-row min-h-screen">
+
+    <!-- Left Sidebar (Categories Navigation) -->
+    <aside class="w-44 sm:w-56 md:w-64 lg:w-72 fixed inset-y-0 left-0 z-30 bg-paper/95 backdrop-blur-md border-r border-line flex flex-col">
+      <!-- Top Brand & Mini Profile -->
+      <div class="px-4 sm:px-6 pt-6 pb-5 lg:pt-10 lg:pb-8 flex items-center justify-between">
+        <a href="#" id="brandLink" class="flex items-center gap-3 group min-w-0">
+          <img
+            id="sidebarAvatar"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+            onerror="this.src='https://placehold.co/200x200/EAE7E1/787570?text=Me'"
+            alt="头像"
+            class="w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full object-cover border border-line shadow-sm shrink-0"
+          />
+          <div class="min-w-0">
+            <div id="sidebarName" class="font-serif text-sm sm:text-base lg:text-lg tracking-wider font-medium text-ink leading-tight truncate">LUMIÈRE</div>
+            <div class="text-[9px] sm:text-[10px] tracking-[0.18em] text-muted uppercase mt-0.5 truncate">Journal</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Categories Navigation List -->
+      <nav class="px-3 sm:px-4 lg:px-6 flex flex-col gap-1.5 overflow-y-auto no-scrollbar flex-1" id="sidebarCategories">
+        <!-- Rendered by JS -->
+      </nav>
+
+      <!-- Sidebar Footer Action -->
+      <div class="p-3 sm:p-5 lg:p-6 border-t border-line">
+        <button
+          id="openModalBtn"
+          class="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-full bg-ink text-paper text-[11px] sm:text-xs tracking-wider sm:tracking-widest hover:bg-neutral-800 active:scale-[0.98] transition-all shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span class="truncate">写记录</span>
+        </button>
+        <p class="hidden sm:block mt-3 text-[10px] text-muted/80 text-center tracking-wider">
+          © 2026 Personal Archive
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Main Content Area -->
+    <main class="flex-1 ml-44 sm:ml-56 md:ml-64 lg:ml-72 min-h-screen flex flex-col">
+      <div class="max-w-5xl w-full mx-auto px-5 sm:px-8 lg:px-14 py-6 lg:py-10 flex-1">
+
+        <!-- VIEW 1: Personal Profile / Intro (First Category) -->
+        <section id="profileView" class="animate-fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-line">
+            <div>
+              <p class="text-[11px] tracking-[0.25em] uppercase text-muted mb-2">Profile · 01</p>
+              <h1 class="font-serif text-2xl sm:text-3xl font-light text-ink">个人主页</h1>
+            </div>
+            <button
+              id="editProfileBtn"
+              class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-white hover:border-ink text-xs text-ink tracking-wider transition-all"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+              </svg>
+              <span>编辑资料</span>
+            </button>
+          </div>
+
+          <div class="py-12 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <!-- Avatar Card -->
+            <div class="md:col-span-5 flex flex-col items-start">
+              <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-neutral-100 border border-line shadow-sm">
+                <img
+                  id="profileAvatar"
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+                  onerror="this.src='https://placehold.co/800x1000/EAE7E1/787570?text=Portrait'"
+                  alt="个人头像"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <p class="mt-3 text-[11px] tracking-widest uppercase text-muted">Click "编辑资料" to upload your own portrait</p>
+            </div>
+
+            <!-- Bio Info -->
+            <div class="md:col-span-7 space-y-6 pt-1">
+              <div>
+                <h2 id="profileName" class="font-serif text-3xl sm:text-4xl font-light text-ink tracking-tight">LUMIÈRE</h2>
+                <p id="profileTagline" class="mt-2.5 text-sm sm:text-base text-muted tracking-wide font-light">
+                  记录日常里的微光，与时间慢下来的瞬间。
+                </p>
+              </div>
+
+              <div class="w-12 h-px bg-line"></div>
+
+              <p id="profileBio" class="text-sm sm:text-[15px] text-ink/85 leading-[2] font-light whitespace-pre-line">
+                你好，欢迎来到我的个人空间。
+
+                在这个信息过载的时代，我希望保留一个没有算法推荐、没有喧嚣评论的安静角落。所有的图片与文字，只为诚实地记录当下的感受。
+
+                喜欢用镜头观察城市角落的光影变化，也享受在周末的早晨泡一杯手冲咖啡，安静地读完几页书。
+              </p>
+
+              <!-- Meta Tags -->
+              <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-line">
+                <div>
+                  <span class="block text-[10px] tracking-[0.2em] uppercase text-muted mb-1">Location</span>
+                  <span id="profileLocation" class="text-sm text-ink font-light">Shanghai / Tokyo</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] tracking-[0.2em] uppercase text-muted mb-1">Gear</span>
+                  <span id="profileGear" class="text-sm text-ink font-light">Ricoh GR IIIx · iPhone</span>
+                </div>
+                <div class="sm:col-span-2">
+                  <span class="block text-[10px] tracking-[0.2em] uppercase text-muted mb-1">Contact</span>
+                  <span id="profileEmail" class="text-sm text-ink font-light">hello@lumiere.me</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Gallery / Entries View -->
+        <section id="galleryView" class="hidden">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-line mb-8 animate-fade-up">
+            <div>
+              <p id="gallerySubtitle" class="text-[11px] tracking-[0.25em] uppercase text-muted mb-1.5">Archive</p>
+              <h1 id="galleryTitle" class="font-serif text-2xl sm:text-3xl font-light text-ink">全部影像</h1>
+            </div>
+            <div class="text-xs text-muted tracking-wider">
+              共 <span id="entryCount" class="text-ink font-medium">0</span> 篇记录
+            </div>
+          </div>
+
+          <div id="entriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-x-9 gap-y-12">
+            <!-- Cards rendered dynamically -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="hidden py-24 text-center">
+            <p class="font-serif text-lg text-ink mb-2">暂无该分类的记录</p>
+            <p class="text-sm text-muted">点击左侧「新建图文记录」，添加你的第一篇日常吧。</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal (View Full Entry) -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-ink/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+    <div class="relative w-full max-w-4xl max-h-[90vh] bg-paper rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+      <button id="closeLightboxBtn" aria-label="关闭" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-paper/90 text-ink flex items-center justify-center shadow-sm hover:bg-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="md:w-3/5 bg-neutral-100 flex items-center justify-center overflow-hidden max-h-[45vh] md:max-h-[90vh]">
+        <img id="lbImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex items-center gap-3 text-[11px] tracking-[0.18em] uppercase text-muted mb-3">
+            <span id="lbCategory"></span>
+            <span>·</span>
+            <span id="lbDate"></span>
+          </div>
+          <h3 id="lbTitle" class="font-serif text-xl sm:text-2xl font-normal text-ink leading-snug mb-4"></h3>
+          <p id="lbContent" class="text-sm text-muted leading-loose whitespace-pre-line font-light"></p>
+        </div>
+        <div class="mt-8 pt-4 border-t border-line flex items-center justify-between text-xs text-muted">
+          <span id="lbLocation"></span>
+          <button id="deleteEntryBtn" class="text-red-500/80 hover:text-red-600 transition-colors">删除此篇</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+    <div class="w-full max-w-lg bg-paper rounded-2xl shadow-2xl border border-line overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-line flex items-center justify-between">
+        <h3 class="font-serif text-lg text-ink">编辑个人资料与头像</h3>
+        <button id="closeProfileModalBtn" class="w-8 h-8 rounded-full hover:bg-neutral-200/60 flex items-center justify-center text-muted hover:text-ink transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="profileForm" class="p-6 space-y-4 overflow-y-auto">
+        <!-- Avatar Upload -->
+        <div class="flex items-center gap-5 pb-2">
+          <div class="relative w-20 h-20 rounded-full overflow-hidden border border-line bg-neutral-100 shrink-0">
+            <img id="editAvatarPreview" src="" alt="头像预览" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <label for="avatarInput" class="inline-block px-4 py-2 rounded-full border border-line bg-white hover:border-ink text-xs text-ink cursor-pointer transition-colors">
+              上传新头像
+            </label>
+            <input id="avatarInput" type="file" accept="image/*" class="hidden" />
+            <p class="mt-1.5 text-[11px] text-muted">支持 JPG、PNG 等常见图片格式</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="editNameInput" class="block text-xs tracking-wider text-muted mb-1">昵称 / 网站名</label>
+            <input id="editNameInput" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink" />
+          </div>
+          <div>
+            <label for="editLocationInput" class="block text-xs tracking-wider text-muted mb-1">常驻地</label>
+            <input id="editLocationInput" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink" />
+          </div>
+        </div>
+
+        <div>
+          <label for="editTaglineInput" class="block text-xs tracking-wider text-muted mb-1">一句话签名</label>
+          <input id="editTaglineInput" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="editGearInput" class="block text-xs tracking-wider text-muted mb-1">常用设备</label>
+            <input id="editGearInput" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink" />
+          </div>
+          <div>
+            <label for="editEmailInput" class="block text-xs tracking-wider text-muted mb-1">联系邮箱</label>
+            <input id="editEmailInput" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink" />
+          </div>
+        </div>
+
+        <div>
+          <label for="editBioInput" class="block text-xs tracking-wider text-muted mb-1">个人详细介绍</label>
+          <textarea id="editBioInput" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3">
+          <button type="button" id="cancelProfileBtn" class="px-5 py-2 rounded-full text-xs text-muted hover:text-ink transition-colors">取消</button>
+          <button type="submit" class="px-6 py-2 rounded-full bg-ink text-paper text-xs tracking-wider hover:bg-neutral-800 transition-all">保存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Entry Modal -->
+  <div id="createModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+    <div class="w-full max-w-lg bg-paper rounded-2xl shadow-2xl border border-line overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-line flex items-center justify-between">
+        <h3 class="font-serif text-lg text-ink">新建日常记录</h3>
+        <button id="closeCreateBtn" class="w-8 h-8 rounded-full hover:bg-neutral-200/60 flex items-center justify-center text-muted hover:text-ink transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="entryForm" class="p-6 space-y-5 overflow-y-auto">
+        <div>
+          <label class="block text-xs tracking-wider text-muted mb-2">选择照片</label>
+          <label for="imageInput" class="block relative w-full h-44 rounded-xl border border-dashed border-neutral-300 hover:border-ink bg-white/60 cursor-pointer overflow-hidden transition-colors group">
+            <img id="imagePreview" src="" alt="预览" class="hidden w-full h-full object-cover" />
+            <div id="uploadPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-muted group-hover:text-ink transition-colors">
+              <svg class="w-6 h-6 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <span class="text-xs">点击上传本地图片（留空将使用默认占位图）</span>
+            </div>
+          </label>
+          <input id="imageInput" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <div>
+          <label for="titleInput" class="block text-xs tracking-wider text-muted mb-1.5">标题</label>
+          <input id="titleInput" type="text" required placeholder="例如：午后三点的窗边光影" class="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink transition-colors" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="categoryInput" class="block text-xs tracking-wider text-muted mb-1.5">分类</label>
+            <select id="categoryInput" class="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink transition-colors">
+              <option value="光影摄影">光影摄影</option>
+              <option value="日常随笔">日常随笔</option>
+              <option value="旅行足迹">旅行足迹</option>
+              <option value="咖啡与书">咖啡与书</option>
+            </select>
+          </div>
+          <div>
+            <label for="locationInput" class="block text-xs tracking-wider text-muted mb-1.5">地点（可选）</label>
+            <input id="locationInput" type="text" placeholder="例如：安福路" class="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink transition-colors" />
+          </div>
+        </div>
+
+        <div>
+          <label for="contentInput" class="block text-xs tracking-wider text-muted mb-1.5">记录内容</label>
+          <textarea id="contentInput" rows="4" required placeholder="写下此刻的心情、天气或故事..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-ink transition-colors resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" id="cancelCreateBtn" class="px-5 py-2.5 rounded-full text-xs text-muted hover:text-ink transition-colors">取消</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-ink text-paper text-xs tracking-wider hover:bg-neutral-800 active:scale-95 transition-all">发布记录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-paper text-xs tracking-wider shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    已保存
+  </div>
+
+  <script>
+    // --- State ---
+    const SIDEBAR_ITEMS = [
+      { id: '个人主页', label: '个人主页', index: '01' },
+      { id: '全部', label: '全部影像', index: '02' },
+      { id: '光影摄影', label: '光影摄影', index: '03' },
+      { id: '日常随笔', label: '日常随笔', index: '04' },
+      { id: '旅行足迹', label: '旅行足迹', index: '05' },
+      { id: '咖啡与书', label: '咖啡与书', index: '06' },
+    ];
+
+    let profile = {
+      name: 'LUMIÈRE',
+      tagline: '记录日常里的微光，与时间慢下来的瞬间。',
+      bio: '你好，欢迎来到我的个人空间。\n\n在这个信息过载的时代，我希望保留一个没有算法推荐、没有喧嚣评论的安静角落。所有的图片与文字，只为诚实地记录当下的感受。\n\n喜欢用镜头观察城市角落的光影变化，也享受在周末的早晨泡一杯手冲咖啡，安静地读完几页书。',
+      location: 'Shanghai / Tokyo',
+      gear: 'Ricoh GR IIIx · iPhone',
+      email: 'hello@lumiere.me',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'
+    };
+
+    let entries = [
+      {
+        id: 1,
+        title: '午后四点的百叶窗',
+        category: '光影摄影',
+        date: '2026.12.24',
+        location: '静安区 · 工作室',
+        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80',
+        content: '冬天的阳光总是斜得很低，透过百叶窗在白墙上切出明暗相间的线条。\n\n没有打开室内灯，就这样坐着喝完了一杯温水，觉得时间慢得刚刚好。'
+      },
+      {
+        id: 2,
+        title: '雨后巷口的手冲咖啡',
+        category: '咖啡与书',
+        date: '2026.12.18',
+        location: '永康路',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80',
+        content: '刚下过一场小雨，空气里有潮湿的木头香气。\n\n点了一支浅烘的埃塞俄比亚，带着淡淡的茉莉花与柑橘尾韵。窗外行人撑伞走过，书页翻到了第 84 页。'
+      },
+      {
+        id: 3,
+        title: '海边的蓝色时刻',
+        category: '旅行足迹',
+        date: '2026.12.05',
+        location: '镰仓 · 七里滨',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+        content: '日落后的二十分钟是整天里最温柔的蓝色。\n\n海浪一层层退去，沙滩上只剩下几串脚印。把相机挂在胸前，什么也没有多想，只是站着吹了一会儿海风。'
+      },
+      {
+        id: 4,
+        title: '桌角的陶瓷杯与干燥花',
+        category: '日常随笔',
+        date: '2026.11.28',
+        location: '家里',
+        image: 'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1000&q=80',
+        content: '周末整理书桌，把半年前买的花束重新修剪了一下。\n\n虽然已经失去了最初的鲜活，但这种安静的灰调反而更耐看。生活大概也是如此，不同阶段自有它的质感。'
+      }
+    ];
+
+    let activeCategory = '个人主页';
+    let currentLightboxId = null;
+    let uploadedImageDataUrl = '';
+    let tempAvatarDataUrl = '';
+
+    // --- DOM ---
+    const sidebarCategories = document.getElementById('sidebarCategories');
+    const profileView = document.getElementById('profileView');
+    const galleryView = document.getElementById('galleryView');
+    const galleryTitle = document.getElementById('galleryTitle');
+    const gallerySubtitle = document.getElementById('gallerySubtitle');
+    const entriesGrid = document.getElementById('entriesGrid');
+    const entryCount = document.getElementById('entryCount');
+    const emptyState = document.getElementById('emptyState');
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    const profileModal = document.getElementById('profileModal');
+    const createModal = document.getElementById('createModal');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2400);
+    }
+
+    function formatDateToday() {
+      const d = new Date();
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    // --- Render Profile ---
+    function renderProfile() {
+      document.getElementById('sidebarName').textContent = profile.name;
+      document.getElementById('sidebarAvatar').src = profile.avatar;
+      document.getElementById('profileAvatar').src = profile.avatar;
+      document.getElementById('profileName').textContent = profile.name;
+      document.getElementById('profileTagline').textContent = profile.tagline;
+      document.getElementById('profileBio').textContent = profile.bio;
+      document.getElementById('profileLocation').textContent = profile.location || '—';
+      document.getElementById('profileGear').textContent = profile.gear || '—';
+      document.getElementById('profileEmail').textContent = profile.email || '—';
+    }
+
+    // --- Render Sidebar Categories ---
+    function renderSidebar() {
+      sidebarCategories.innerHTML = SIDEBAR_ITEMS.map(item => {
+        const isActive = item.id === activeCategory;
+        const count = item.id === '个人主页'
+          ? ''
+          : item.id === '全部'
+            ? entries.length
+            : entries.filter(e => e.category === item.id).length;
+
+        return `
+          <button
+            data-cat="${item.id}"
+            class="group flex items-center justify-between px-4 py-2.5 lg:py-3 rounded-xl text-left whitespace-nowrap transition-all shrink-0 ${
+              isActive
+                ? 'bg-ink text-paper shadow-sm'
+                : 'text-muted hover:text-ink hover:bg-neutral-200/50'
+            }"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-[10px] tracking-widest opacity-60 hidden lg:inline">${item.index}</span>
+              <span class="text-xs lg:text-sm tracking-wider ${isActive ? 'font-medium' : 'font-normal'}">${item.label}</span>
+            </div>
+            ${count !== '' ? `<span class="text-[10px] opacity-60 ml-2">${count}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      sidebarCategories.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderSidebar();
+          switchView();
+        });
+      });
+    }
+
+    function switchView() {
+      if (activeCategory === '个人主页') {
+        galleryView.classList.add('hidden');
+        profileView.classList.remove('hidden');
+      } else {
+        profileView.classList.add('hidden');
+        galleryView.classList.remove('hidden');
+        const currentItem = SIDEBAR_ITEMS.find(i => i.id === activeCategory);
+        gallerySubtitle.textContent = `Category · ${currentItem ? currentItem.index : ''}`;
+        galleryTitle.textContent = currentItem ? currentItem.label : activeCategory;
+        renderEntries();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Render Gallery Grid ---
+    function renderEntries() {
+      const filtered = activeCategory === '全部'
+        ? entries
+        : entries.filter(e => e.category === activeCategory);
+
+      entryCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        entriesGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      entriesGrid.innerHTML = filtered.map((item, idx) => `
+        <article
+          data-id="${item.id}"
+          class="group cursor-pointer flex flex-col animate-fade-up"
+          style="animation-delay: ${Math.min(idx * 60, 300)}ms"
+        >
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-neutral-100 mb-4">
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/800x1000/EAE7E1/787570?text=LUMI%C3%88RE'"
+              class="w-full h-full object-cover img-zoom"
+            />
+          </div>
+          <div class="flex items-center justify-between text-[11px] tracking-[0.15em] uppercase text-muted mb-1.5">
+            <span>${item.category}</span>
+            <span>${item.date}</span>
+          </div>
+          <h3 class="font-serif text-lg font-normal text-ink group-hover:opacity-75 transition-opacity leading-snug mb-1.5">
+            ${item.title}
+          </h3>
+          <p class="text-xs sm:text-[13px] text-muted font-light line-clamp-2 leading-relaxed">
+            ${item.content.replace(/\n+/g, ' ')}
+          </p>
+        </article>
+      `).join('');
+
+      entriesGrid.querySelectorAll('article').forEach(card => {
+        card.addEventListener('click', () => openLightbox(Number(card.dataset.id)));
+      });
+    }
+
+    // --- Modal Helpers ---
+    function openModal(el) {
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      requestAnimationFrame(() => el.classList.remove('opacity-0'));
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(el, onAfter) {
+      el.classList.add('opacity-0');
+      setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (onAfter) onAfter();
+      }, 250);
+    }
+
+    // --- Lightbox ---
+    function openLightbox(id) {
+      const item = entries.find(e => e.id === id);
+      if (!item) return;
+      currentLightboxId = id;
+      document.getElementById('lbImage').src = item.image;
+      document.getElementById('lbCategory').textContent = item.category;
+      document.getElementById('lbDate').textContent = item.date;
+      document.getElementById('lbTitle').textContent = item.title;
+      document.getElementById('lbContent').textContent = item.content;
+      document.getElementById('lbLocation').textContent = item.location ? `📍 ${item.location}` : '';
+      openModal(lightboxModal);
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => closeModal(lightboxModal));
+    lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeModal(lightboxModal); });
+    document.getElementById('deleteEntryBtn').addEventListener('click', () => {
+      if (currentLightboxId === null) return;
+      entries = entries.filter(e => e.id !== currentLightboxId);
+      closeModal(lightboxModal);
+      renderSidebar();
+      renderEntries();
+      showToast('已删除该篇记录');
+    });
+
+    // --- Edit Profile ---
+    document.getElementById('editProfileBtn').addEventListener('click', () => {
+      tempAvatarDataUrl = profile.avatar;
+      document.getElementById('editAvatarPreview').src = profile.avatar;
+      document.getElementById('editNameInput').value = profile.name;
+      document.getElementById('editLocationInput').value = profile.location;
+      document.getElementById('editTaglineInput').value = profile.tagline;
+      document.getElementById('editGearInput').value = profile.gear;
+      document.getElementById('editEmailInput').value = profile.email;
+      document.getElementById('editBioInput').value = profile.bio;
+      openModal(profileModal);
+    });
+
+    document.getElementById('avatarInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        tempAvatarDataUrl = ev.target.result;
+        document.getElementById('editAvatarPreview').src = tempAvatarDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('closeProfileModalBtn').addEventListener('click', () => closeModal(profileModal));
+    document.getElementById('cancelProfileBtn').addEventListener('click', () => closeModal(profileModal));
+    profileModal.addEventListener('click', e => { if (e.target === profileModal) closeModal(profileModal); });
+
+    document.getElementById('profileForm').addEventListener('submit', e => {
+      e.preventDefault();
+      profile = {
+        name: document.getElementById('editNameInput').value.trim() || 'LUMIÈRE',
+        location: document.getElementById('editLocationInput').value.trim(),
+        tagline: document.getElementById('editTaglineInput').value.trim(),
+        gear: document.getElementById('editGearInput').value.trim(),
+        email: document.getElementById('editEmailInput').value.trim(),
+        bio: document.getElementById('editBioInput').value.trim(),
+        avatar: tempAvatarDataUrl || profile.avatar
+      };
+      renderProfile();
+      closeModal(profileModal);
+      showToast('个人资料已更新');
+    });
+
+    // --- Create Entry ---
+    const openCreate = () => openModal(createModal);
+    document.getElementById('openModalBtn').addEventListener('click', openCreate);
+    const resetCreate = () => {
+      document.getElementById('entryForm').reset();
+      uploadedImageDataUrl = '';
+      document.getElementById('imagePreview').classList.add('hidden');
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+    };
+    document.getElementById('closeCreateBtn').addEventListener('click', () => closeModal(createModal, resetCreate));
+    document.getElementById('cancelCreateBtn').addEventListener('click', () => closeModal(createModal, resetCreate));
+    createModal.addEventListener('click', e => { if (e.target === createModal) closeModal(createModal, resetCreate); });
+
+    document.getElementById('imageInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        uploadedImageDataUrl = ev.target.result;
+        const prev = document.getElementById('imagePreview');
+        prev.src = uploadedImageDataUrl;
+        prev.classList.remove('hidden');
+        document.getElementById('uploadPlaceholder').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('entryForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('titleInput').value.trim();
+      const category = document.getElementById('categoryInput').value;
+      const location = document.getElementById('locationInput').value.trim();
+      const content = document.getElementById('contentInput').value.trim();
+      if (!title || !content) return;
+
+      entries.unshift({
+        id: Date.now(),
+        title,
+        category,
+        date: formatDateToday(),
+        location: location || '日常',
+        image: uploadedImageDataUrl || `https://placehold.co/800x1000/EAE7E1/787570?text=${encodeURIComponent(title)}`,
+        content
+      });
+
+      activeCategory = category;
+      renderSidebar();
+      switchView();
+      closeModal(createModal, resetCreate);
+      showToast('已发布新记录');
+    });
+
+    document.getElementById('brandLink').addEventListener('click', e => {
+      e.preventDefault();
+      activeCategory = '个人主页';
+      renderSidebar();
+      switchView();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!lightboxModal.classList.contains('hidden')) closeModal(lightboxModal);
+        if (!profileModal.classList.contains('hidden')) closeModal(profileModal);
+        if (!createModal.classList.contains('hidden')) closeModal(createModal, resetCreate);
+      }
+    });
+
+    // --- Init ---
+    renderProfile();
+    renderSidebar();
+    switchView();
+  </script>
+</body>
+</html>
